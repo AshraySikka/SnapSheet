@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #F8FAFC;
+  --color-line: #E2E8F0;
+  --color-ink: #0F172A;
+  --color-ink-2: #334155;
+  --color-ink-3: #64748B;
+  --color-brand: #059669;
+  --color-brand-dark: #047857;
+  --color-brand-soft: #ECFDF5;
+  --color-warn: #B45309;
+  --color-warn-soft: #FEF3C7;
+  --color-warn-line: #FCD34D;
+  --color-danger: #E11D48;
+  --color-danger-soft: #FFF1F2;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes snapsheet-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgb(5 150 105 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgb(5 150 105 / 0);
+  }
+}
+
+.flash {
+  animation: snapsheet-flash 0.9s ease-out 2;
+}
